@@ -68,6 +68,8 @@ venue_summary_df = aggregate_screenings(
 venue_summary_df["Latitude"] = venue_summary_df["Coordinates"].apply(lambda x: float(x.split(",")[0].strip()))
 venue_summary_df["Longitude"] = venue_summary_df["Coordinates"].apply(lambda x: float(x.split(",")[1].strip()))
 
+venue_summary_df = venue_summary_df.fillna("")
+
 search_data = venue_summary_df[
     [
         "Venue",
@@ -84,6 +86,8 @@ search_data = venue_summary_df[
 with open(search_data_path, "w", encoding="utf-8") as f:
     json.dump(search_data, f, ensure_ascii=False, default=str, indent=2)
 
+
+screens_films_df = screens_films_df.fillna("")
 screening_data = screens_films_df[
     ["Venue", "Location", "Film Title", "Director"]
 ].to_dict(orient="records")
