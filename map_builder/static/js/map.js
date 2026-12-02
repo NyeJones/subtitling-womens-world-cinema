@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (popup) {
                     const venueName = layer.options.venueName || "";
                     popup.setContent(
-                        `<b>${venueName}</b><br>${filteredCount} screenings`
+                        `<b>${venueName}</b><br>Screenings: ${filteredCount}`
                     );
                 }
             });
