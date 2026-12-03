@@ -7,6 +7,11 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="static/css/styles.css">
   <link rel="icon" type="image/png" href="static/img/logos/favicon.png">
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+  </script>
 </head>
 
 <body class="d-flex flex-column min-vh-100
@@ -49,8 +54,85 @@
         
             <p>2. A licence / permission is required from the copyright holders of the original films before our subtitles can be added to them, then shared and used by you. The copyright holders may stipulate their own fees. We may be able to provide you with details of the copyright holders upon request.</p>
         
-    </div>
+
+        <div class="contact-form-wrapper">
+            <p>Fill in the form below and we'll get back to you as soon as possible.</p>
+
+            <form id="contact-form" class="contact-form"  enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="fi-sender-fullName"
+                        placeholder="Your name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="fi-sender-email"
+                        placeholder="you@example.com"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+                    <small id="email-error" class="field-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="fi-text-subject"
+                        placeholder="What is your message about?"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="fi-text-message"
+                        rows="6"
+                        maxlength="5000"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAGd9axfENihBSGdZ"
+                    data-theme="auto">
+                </div>
+
+                <button type="submit" id="contact-submit" disabled>
+                    Send message
+                </button>
+
+                <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+
+                <input
+                    type="hidden"
+                    name="_gotcha"
+                    value=""
+                    style="display:none !important">
+                
+            </form>
+        </div>
+
 </section>
+
 
 
 
@@ -115,6 +197,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
 <script src="static/js/scripts.js"></script>
 </body>
 </html>

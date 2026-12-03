@@ -685,10 +685,126 @@ h6 {
     color: #C08000;
 }
 
+
+/* Contact form */
+.contact-form-wrapper {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eeeeee;
+}
+
+.contact-form-wrapper p {
+    color: #444444;
+    margin-bottom: 1.5rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.contact-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contact-form label {
+    color: #222222;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #222222;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #6B0000;
+    box-shadow: 0 0 0 3px rgba(107, 0, 0, 0.1);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form button {
+    align-self: flex-start;
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #6B0000;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover:not(:disabled) {
+    background-color: #C08000;
+    transform: translateY(-1px);
+}
+
+.contact-form button:disabled {
+    background-color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.contact-status {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: #444444;
+}
+
+/* Email validation */
+.field-error {
+    color: #B00020;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+.contact-form input.invalid,
+.contact-form textarea.invalid {
+    border-color: #B00020;
+    box-shadow: 0 0 0 3px rgba(176, 0, 32, 0.08);
+}
+
+.contact-form input.valid,
+.contact-form textarea.valid {
+    border-color: #198754;
+}
+
 /* Project layout on smaller screens */
 @media (max-width: 991.98px) {
+    
     .contact-info {
         margin: 0 2rem;
+    }
+
+    .contact-form-wrapper {
+        margin-top: 1.5rem;
+    }
+
+    .contact-form button {
+        width: 100%;
     }
 }
 
