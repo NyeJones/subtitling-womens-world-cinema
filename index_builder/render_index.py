@@ -267,7 +267,7 @@ def html_renderer(item_data):
     if subtitles:
         html.append("<div class='entry-block entry-subtitles'>")
         html.append("<span class='subheading'>Subtitles</span>")
-        html.append(f"<span class='item-name'>{esc(subtitles)}</span>")
+        html.append(f"<span class='item-name'>{subtitles}</span>")
         html.append("</div>")
 
     screenings_html = render_screenings(item_data.get("screenings"))
